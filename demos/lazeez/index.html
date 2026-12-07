@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Lazeez Biryani House — Burns Road Karachi | Demo</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{background:#fff8f0;color:#2b1a10}
+header{position:sticky;top:0;background:#7a1f1f;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;z-index:10}
+header b{font-size:21px}header b span{color:#ffb703}
+nav a{color:#fff;text-decoration:none;margin:0 8px;font-size:14px}
+.hero{background:linear-gradient(135deg,#7a1f1f,#c05621);color:#fff;text-align:center;padding:46px 20px}
+.hero h1{font-size:32px;margin-bottom:6px}.hero p{opacity:.92}
+.tabs{text-align:center;padding:18px 10px}
+.tabs button{margin:4px;padding:9px 18px;border:1px solid #d8a24a;background:#fff;border-radius:20px;cursor:pointer;font-weight:600}
+.tabs button.on{background:#7a1f1f;color:#fff}
+.menu{max-width:720px;margin:auto;padding:0 16px 26px}
+.dish{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid #f0d9b5;border-radius:12px;padding:13px 15px;margin-bottom:10px}
+.dish h3{font-size:16px}.dish p{font-size:13px;color:#777}
+.dish .pr{font-weight:800;color:#7a1f1f;white-space:nowrap;margin:0 10px}
+.dish button{background:#ffb703;border:0;padding:8px 13px;border-radius:8px;font-weight:700;cursor:pointer;white-space:nowrap}
+#order{max-width:720px;margin:0 auto 26px;background:#fff;border:1px solid #f0d9b5;border-radius:14px;padding:18px}
+#order h2{margin-bottom:8px}.row{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #f5e6cf}
+.row button{border:1px solid #ccc;background:#fff;border-radius:6px;padding:2px 8px;cursor:pointer}
+#total{font-weight:800;text-align:right;margin:10px 0}
+.big{width:100%;background:#7a1f1f;color:#fff;border:0;padding:12px;border-radius:10px;font-weight:800;font-size:16px;cursor:pointer}
+#book{max-width:720px;margin:0 auto 30px;background:#fff8ec;border:1px solid #f0d9b5;border-radius:14px;padding:18px}
+#book h2{margin-bottom:10px}
+#book input,#book select{width:100%;padding:10px;margin:6px 0;border:1px solid #ddd;border-radius:8px;font-size:15px}
+#msg{font-weight:700;color:#1a7a3a;text-align:center;padding:8px}
+footer{text-align:center;padding:20px;color:#999;font-size:13px}
+footer a{color:#7a1f1f}
+</style></head>
+<body>
+<header><b>LAZEEZ <span>BIRYANI HOUSE</span></b><nav><a href="#menu">Menu</a><a href="#book">Book a Table</a></nav></header>
+<section class="hero"><h1>Karachi's Famous Biryani</h1><p>Burns Road, Karachi • Dine-in • Takeaway • Home Delivery • 12pm – 2am</p></section>
+<div class="tabs" id="menu">
+<button class="on" onclick="show('biryani',this)">Biryani</button>
+<button onclick="show('bbq',this)">BBQ</button>
+<button onclick="show('drinks',this)">Drinks &amp; Dessert</button>
+</div>
+<div class="menu" id="list"></div>
+<section id="order"><h2>Your Order</h2><div id="items"><p style="color:#888">Nothing added yet.</p></div><div id="total"></div><button class="big" onclick="order()">Place Order</button><div id="msg"></div></section>
+<section id="book"><h2>Book a Table</h2>
+<input id="nm" placeholder="Your name"/>
+<input id="dt" type="date"/><select id="tm"><option>1:00 PM</option><option>4:00 PM</option><option>7:00 PM</option><option>9:00 PM</option></select>
+<select id="gs"><option>2 guests</option><option>4 guests</option><option>6 guests</option><option>8+ guests</option></select>
+<button class="big" onclick="book()">Confirm Booking</button><div id="msg2" style="font-weight:700;color:#1a7a3a;text-align:center;padding:8px"></div></section>
+<footer>Demo website built by <a href="https://mujeebweb.github.io/mujeeb-portfolio/">Mujeeb</a> • Sample restaurant, no real orders</footer>
+<script>
+const M=[
+{n:"Chicken Biryani (Single)",c:"biryani",p:320,d:"Fragrant basmati, tender chicken, aloo"},
+{n:"Chicken Biryani (Double)",c:"biryani",p:560,d:"Double masala, double chicken"},
+{n:"Beef Biryani",c:"biryani",p:420,d:"Slow-cooked beef, saffron rice"},
+{n:"Sindhi Biryani",c:"biryani",p:380,d:"Spicy Sindhi style with green chillies"},
+{n:"Chicken Tikka",c:"bbq",p:450,d:"Charcoal grilled, smoky & juicy"},
+{n:"Beef Seekh Kabab (4 pc)",c:"bbq",p:520,d:"Hand-pressed kababs, fresh naan"},
+{n:"Chicken Malai Boti",c:"bbq",p:580,d:"Creamy, mild, melt in mouth"},
+{n:"Zarda",c:"drinks",p:220,d:"Sweet saffron rice with khoya"},
+{n:"Gulab Jamun (2 pc)",c:"drinks",p:180,d:"Warm, soft, syrupy"},
+{n:"Lassi (Sweet / Salted)",c:"drinks",p:150,d:"Thick desi lassi"}];
+let cart={};
+function show(c,el){document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));el.classList.add('on');
+document.getElementById('list').innerHTML=M.map((m,i)=>m.c===c?`<div class="dish"><div><h3>${m.n}</h3><p>${m.d}</p></div><span class="pr">Rs. ${m.p}</span><button onclick="add(${i})">Add</button></div>`:'').join('');}
+function add(i){cart[i]=(cart[i]||0)+1;draw();}
+function ch(i,d){cart[i]+=d;if(cart[i]<=0)delete cart[i];draw();}
+function draw(){let t=0,h='';
+for(const i in cart){t+=cart[i]*M[i].p;h+=`<div class="row"><span>${M[i].n} × ${cart[i]}</span><span>Rs. ${cart[i]*M[i].p} <button onclick="ch(${i},-1)">−</button> <button onclick="ch(${i},1)">+</button></span></div>`;}
+document.getElementById('items').innerHTML=h||'<p style="color:#888">Nothing added yet.</p>';
+document.getElementById('total').textContent=t?('Total: Rs. '+t.toLocaleString()):'';}
+function order(){if(!Object.keys(cart).length){document.getElementById('msg').textContent='Add something to your order first.';return;}
+const no='LZ-'+Math.floor(1000+Math.random()*9000);
+document.getElementById('msg').textContent='Order '+no+' confirmed! Ready in 30 minutes.';
+cart={};draw();}
+function book(){const n=document.getElementById('nm').value.trim();
+if(!n){document.getElementById('msg2').textContent='Please enter your name.';return;}
+document.getElementById('msg2').textContent='Table booked for '+n+' — '+document.getElementById('gs').value+' at '+document.getElementById('tm').value+'. See you soon!';}
+show('biryani',document.querySelector('.tabs button'));
+</script></body></html>
