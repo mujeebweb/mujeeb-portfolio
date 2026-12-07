@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Shine Mobile &amp; Electronics — Hall Road Lahore | Demo</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{background:#f2f5f9;color:#1a2433}
+header{position:sticky;top:0;background:#0b2545;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;z-index:10}
+header b{font-size:20px}header b span{color:#4cc9f0}
+.hero{background:linear-gradient(135deg,#0b2545,#13315c 60%,#1b6ca8);color:#fff;text-align:center;padding:46px 20px}
+.hero h1{font-size:30px;margin-bottom:6px}.hero p{opacity:.9;margin-bottom:16px}
+.hero button{background:#4cc9f0;border:0;padding:11px 24px;border-radius:24px;font-weight:800;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;padding:22px 16px;max-width:1000px;margin:auto}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+.tile{height:120px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:30px;font-weight:800}
+.info{padding:12px}.info h3{font-size:15px}.info p{font-size:12px;color:#777;margin:3px 0}
+.pr{font-weight:800;color:#0b2545}.old{text-decoration:line-through;color:#999;font-size:13px;margin-left:6px}
+.info button{margin-top:9px;width:100%;background:#0b2545;color:#fff;border:0;padding:9px;border-radius:8px;cursor:pointer}
+#cart{max-width:640px;margin:0 auto 26px;background:#fff;border-radius:14px;padding:18px;box-shadow:0 2px 10px rgba(0,0,0,.07)}
+.row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee}
+.row button{border:1px solid #ccc;background:#fff;border-radius:6px;padding:2px 8px;cursor:pointer}
+#total{font-weight:800;text-align:right;margin:10px 0}
+#buy{width:100%;background:#4cc9f0;border:0;padding:12px;border-radius:10px;font-weight:800;font-size:16px;cursor:pointer}
+#msg{text-align:center;font-weight:700;color:#0a7a3d;padding:8px}
+.strip{max-width:1000px;margin:0 auto 26px;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.strip div{background:#fff;border-radius:12px;padding:14px;font-size:14px}
+.strip b{display:block;margin-bottom:3px}
+footer{text-align:center;padding:20px;color:#888;font-size:13px}
+footer a{color:#0b2545}
+</style></head>
+<body>
+<header><b>SHINE <span>MOBILE</span></b><span>Hall Road, Lahore • 0300-1234567</span></header>
+<section class="hero"><h1>Mobiles, Accessories &amp; More</h1><p>100% original • 1 year official warranty • Easy installments available</p><button onclick="document.getElementById('grid').scrollIntoView({behavior:'smooth'})">Shop Mobiles</button></section>
+<div class="grid" id="grid"></div>
+<section id="cart"><h2>Your Cart (<span id="count">0</span>)</h2><div id="items"><p style="color:#888">Your cart is empty.</p></div><div id="total"></div><button id="buy" onclick="buy()">Buy Now</button><div id="msg"></div></section>
+<div class="strip">
+<div><b>Free Home Delivery</b>All over Lahore within 24 hours</div>
+<div><b>Easy Installments</b>0% markup on 6-month plans</div>
+<div><b>Repair Lab</b>Expert mobile repair in 1 hour</div>
+</div>
+<footer>Demo website built by <a href="https://mujeebweb.github.io/mujeeb-portfolio/">Mujeeb</a> • Sample shop, no real orders</footer>
+<script>
+const P=[
+{n:"Samsung Galaxy A54",d:"8GB • 128GB • 5G",p:84999,o:92999,g:"linear-gradient(135deg,#14213d,#4361ee)"},
+{n:"Xiaomi Redmi Note 13",d:"8GB • 256GB • AMOLED",p:54999,o:59999,g:"linear-gradient(135deg,#7a1f1f,#e36414)"},
+{n:"Infinix Note 40",d:"8GB • 256GB • Fast charging",p:44999,o:49999,g:"linear-gradient(135deg,#1d5a2e,#43aa5b)"},
+{n:"Vivo Y100",d:"8GB • 128GB • 5G",p:64999,o:69999,g:"linear-gradient(135deg,#3b1d5a,#9d4edd)"},
+{n:"AirPods Pro (Copy A+)",d:"ANC • Wireless charging",p:4999,o:6999,g:"linear-gradient(135deg,#222,#666)"},
+{n:"Smart Watch X9",d:"AMOLED • BT calling",p:6999,o:8999,g:"linear-gradient(135deg,#0b2545,#1b6ca8)"},
+{n:"25W Fast Charger",d:"Type-C • Original",p:2499,o:3200,g:"linear-gradient(135deg,#5a4a1d,#c9a227)"},
+{n:"Tempered Glass + Cover",d:"9H glass • Shockproof",p:999,o:1500,g:"linear-gradient(135deg,#5a1d3a,#d53a7b)"}];
+let cart={};
+document.getElementById('grid').innerHTML=P.map((p,i)=>`<div class="card"><div class="tile" style="background:${p.g}">${p.n.split(' ')[0][0]}${p.n.split(' ')[1][0]}</div><div class="info"><h3>${p.n}</h3><p>${p.d}</p><span class="pr">Rs. ${p.p.toLocaleString()}</span><span class="old">Rs. ${p.o.toLocaleString()}</span><button onclick="add(${i})">Add to Cart</button></div></div>`).join('');
+function add(i){cart[i]=(cart[i]||0)+1;draw();}
+function ch(i,d){cart[i]+=d;if(cart[i]<=0)delete cart[i];draw();}
+function draw(){let n=0,t=0,h='';
+for(const i in cart){n+=cart[i];t+=cart[i]*P[i].p;h+=`<div class="row"><span>${P[i].n} × ${cart[i]}</span><span>Rs. ${(cart[i]*P[i].p).toLocaleString()} <button onclick="ch(${i},-1)">−</button> <button onclick="ch(${i},1)">+</button></span></div>`;}
+document.getElementById('count').textContent=n;
+document.getElementById('items').innerHTML=h||'<p style="color:#888">Your cart is empty.</p>';
+document.getElementById('total').textContent=t?('Total: Rs. '+t.toLocaleString()):'';}
+function buy(){if(!Object.keys(cart).length){document.getElementById('msg').textContent='Your cart is empty.';return;}
+const no='SH-'+Math.floor(1000+Math.random()*9000);
+document.getElementById('msg').textContent='Order '+no+' confirmed! Delivery in 24 hours — pay on delivery.';
+cart={};draw();}
+</script></body></html>
