@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Libaas Fashion Store — Pakistani Fashion Online | Demo</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{background:#faf7f2;color:#222}
+header{position:sticky;top:0;background:#111;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;z-index:10}
+header b{font-size:22px;letter-spacing:2px}.gold{color:#e8b923}
+nav a{color:#fff;text-decoration:none;margin:0 10px;font-size:14px}
+#cartBtn{background:#e8b923;border:0;padding:8px 14px;border-radius:20px;font-weight:700;cursor:pointer}
+.hero{background:linear-gradient(135deg,#3b1d5a,#a8326e);color:#fff;text-align:center;padding:48px 20px}
+.hero h1{font-size:34px;margin-bottom:8px}.hero p{opacity:.9;margin-bottom:18px}
+.hero button{background:#e8b923;border:0;padding:12px 26px;border-radius:30px;font-weight:700;font-size:16px;cursor:pointer}
+.filters{text-align:center;padding:20px 10px}
+.filters button{margin:4px;padding:9px 18px;border:1px solid #ccc;background:#fff;border-radius:20px;cursor:pointer;font-weight:600}
+.filters button.on{background:#111;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;padding:0 16px 30px;max-width:1000px;margin:auto}
+.card{background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.tile{height:130px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:34px;font-weight:800}
+.card .info{padding:12px}.card h3{font-size:15px;margin-bottom:4px}
+.price{color:#a8326e;font-weight:800}
+.card button{margin-top:10px;width:100%;background:#111;color:#fff;border:0;padding:9px;border-radius:8px;cursor:pointer}
+#cart{max-width:640px;margin:0 auto 30px;background:#fff;border-radius:14px;padding:18px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+#cart h2{margin-bottom:10px}.row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #eee}
+.row button{border:1px solid #ccc;background:#fff;border-radius:6px;padding:3px 9px;cursor:pointer}
+#total{font-weight:800;font-size:18px;text-align:right;margin:12px 0}
+#checkout{width:100%;background:#e8b923;border:0;padding:12px;border-radius:10px;font-weight:800;font-size:16px;cursor:pointer}
+#msg{text-align:center;font-weight:700;color:#1a7a3a;padding:10px}
+footer{text-align:center;padding:20px;color:#777;font-size:13px}
+footer a{color:#a8326e}
+</style></head>
+<body>
+<header><b>LIBAAS<span class="gold">.</span></b><nav><a href="#">Home</a><a href="#shop">Shop</a><a href="#cart">Cart</a></nav><button id="cartBtn" onclick="document.getElementById('cart').scrollIntoView({behavior:'smooth'})">Cart (<span id="count">0</span>)</button></header>
+<section class="hero"><h1>Pakistani Fashion, Delivered Nationwide</h1><p>Kurta • Lawn • Shalwar Kameez • Kids — Cash on Delivery available</p><button onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">Shop Now</button></section>
+<div class="filters" id="shop">
+<button class="on" onclick="filter('all',this)">All</button>
+<button onclick="filter('men',this)">Men</button>
+<button onclick="filter('women',this)">Women</button>
+<button onclick="filter('kids',this)">Kids</button>
+</div>
+<div class="grid" id="grid"></div>
+<section id="cart"><h2>Your Cart</h2><div id="items"><p style="color:#888">Your cart is empty.</p></div><div id="total"></div><button id="checkout" onclick="checkout()">Place Order — Cash on Delivery</button><div id="msg"></div></section>
+<footer>Demo website built by <a href="https://mujeebweb.github.io/mujeeb-portfolio/">Mujeeb</a> • Sample store, no real orders</footer>
+<script>
+const P=[
+{name:"Men's Embroidered Kurta",cat:"men",price:2499,g:"linear-gradient(135deg,#1d4e5a,#2a9d8f)"},
+{name:"Men's Shalwar Kameez",cat:"men",price:3299,g:"linear-gradient(135deg,#4a1d5a,#7b2fbe)"},
+{name:"Men's Waistcoat",cat:"men",price:4999,g:"linear-gradient(135deg,#5a1d1d,#b3402a)"},
+{name:"Women's Lawn 3pc Suit",cat:"women",price:3999,g:"linear-gradient(135deg,#8a2f5c,#e26a9a)"},
+{name:"Women's Chiffon Frock",cat:"women",price:5499,g:"linear-gradient(135deg,#1d3a5a,#3a7bd5)"},
+{name:"Women's Embroidered Dupatta",cat:"women",price:1499,g:"linear-gradient(135deg,#5a4a1d,#c9a227)"},
+{name:"Kids Kurta Set",cat:"kids",price:1799,g:"linear-gradient(135deg,#1d5a2e,#43aa5b)"},
+{name:"Kids Fancy Frock",cat:"kids",price:2299,g:"linear-gradient(135deg,#7a1d4e,#d53a7b)"}];
+let cart={};
+function render(f='all'){
+document.getElementById('grid').innerHTML=P.filter(p=>f==='all'||p.cat===f).map((p,i)=>{const idx=P.indexOf(p);
+return `<div class="card"><div class="tile" style="background:${p.g}">${p.name.split(' ')[0][0]}${p.name.split(' ')[1]?p.name.split(' ')[1][0]:''}</div><div class="info"><h3>${p.name}</h3><div class="price">Rs. ${p.price.toLocaleString()}</div><button onclick="add(${idx})">Add to Cart</button></div></div>`}).join('');}
+function filter(c,el){document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('on'));el.classList.add('on');render(c);}
+function add(i){cart[i]=(cart[i]||0)+1;draw();}
+function ch(i,d){cart[i]+=d;if(cart[i]<=0)delete cart[i];draw();}
+function draw(){let n=0,t=0,html='';
+for(const i in cart){const p=P[i];n+=cart[i];t+=cart[i]*p.price;
+html+=`<div class="row"><span>${p.name} × ${cart[i]}</span><span>Rs. ${(cart[i]*p.price).toLocaleString()} <button onclick="ch(${i},-1)">−</button> <button onclick="ch(${i},1)">+</button></span></div>`;}
+document.getElementById('count').textContent=n;
+document.getElementById('items').innerHTML=html||'<p style="color:#888">Your cart is empty.</p>';
+document.getElementById('total').textContent=t?('Total: Rs. '+t.toLocaleString()+' (Free delivery)'):'';}
+function checkout(){if(!Object.keys(cart).length){document.getElementById('msg').textContent='Your cart is empty.';return;}
+const no='LB-'+Math.floor(1000+Math.random()*9000);
+document.getElementById('msg').textContent='Order '+no+' placed! Thank you — pay on delivery.';
+cart={};draw();}
+render();
+</script></body></html>
