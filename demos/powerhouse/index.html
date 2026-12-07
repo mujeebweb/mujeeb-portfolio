@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>PowerHouse Gym Karachi — Join the Strongest Gym in Town | Demo</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{background:#0f1115;color:#eef1f6}
+header{position:sticky;top:0;background:#0f1115;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;z-index:10;border-bottom:1px solid #262a33}
+header b{font-size:20px}header b span{color:#ff3b30}
+nav a{color:#eef1f6;text-decoration:none;margin:0 8px;font-size:14px}
+.hero{background:linear-gradient(135deg,#3d0a0a,#7a1010 60%,#ff3b30);text-align:center;padding:48px 20px}
+.hero h1{font-size:32px;margin-bottom:6px}.hero p{opacity:.92;margin-bottom:16px}
+.hero button{background:#fff;color:#7a1010;border:0;padding:11px 26px;border-radius:24px;font-weight:800;cursor:pointer}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;padding:22px 16px;max-width:1000px;margin:auto}
+.plan{background:#181c24;border:1px solid #2a2f3a;border-radius:14px;padding:20px;text-align:center}
+.plan.hot{border:2px solid #ff3b30}
+.plan h3{font-size:19px}.plan .pr{font-size:30px;font-weight:800;margin:10px 0}.plan p{color:#9aa3b2;font-size:14px;line-height:1.7}
+.plan button{margin-top:14px;background:#ff3b30;color:#fff;border:0;padding:10px 22px;border-radius:20px;font-weight:700;cursor:pointer}
+#bmi{max-width:560px;margin:0 auto 24px;background:#181c24;border-radius:14px;padding:20px}
+#bmi h2{margin-bottom:10px}
+#bmi input{width:100%;padding:10px;margin:6px 0;border:1px solid #333;background:#0f1115;color:#fff;border-radius:8px;font-size:15px}
+#bmi button{width:100%;background:#ff3b30;color:#fff;border:0;padding:11px;border-radius:10px;font-weight:800;cursor:pointer;margin-top:6px}
+#bmires{text-align:center;font-weight:700;padding:8px}
+#join{max-width:560px;margin:0 auto 30px;background:#181c24;border-radius:14px;padding:20px}
+#join h2{margin-bottom:10px}
+#join input,#join select{width:100%;padding:10px;margin:6px 0;border:1px solid #333;background:#0f1115;color:#fff;border-radius:8px;font-size:15px}
+#join button{width:100%;background:#fff;color:#7a1010;border:0;padding:12px;border-radius:10px;font-weight:800;font-size:16px;cursor:pointer;margin-top:6px}
+#msg{text-align:center;font-weight:700;color:#7be07b;padding:8px}
+footer{text-align:center;padding:20px;color:#777;font-size:13px}
+footer a{color:#ff3b30}
+</style></head>
+<body>
+<header><b>POWERHOUSE <span>GYM</span></b><nav><a href="#plans">Plans</a><a href="#bmi">BMI</a><a href="#join">Join</a></nav></header>
+<section class="hero"><h1>Train Hard. Stay Strong.</h1><p>Gulshan-e-Iqbal, Karachi • Separate timings for ladies • Open 6am – 12am</p><button onclick="document.getElementById('join').scrollIntoView({behavior:'smooth'})">Join Now</button></section>
+<div class="plans" id="plans">
+<div class="plan"><h3>Monthly</h3><div class="pr">Rs. 5,000</div><p>Full gym access<br>Lockers &amp; shower<br>1 fitness assessment</p><button onclick="pick('Monthly — Rs. 5,000')">Choose Monthly</button></div>
+<div class="plan hot"><h3>Quarterly ⭐ Best Value</h3><div class="pr">Rs. 12,000</div><p>Everything in Monthly<br>Free diet plan<br>2 personal sessions</p><button onclick="pick('Quarterly — Rs. 12,000')">Choose Quarterly</button></div>
+<div class="plan"><h3>Yearly</h3><div class="pr">Rs. 40,000</div><p>Everything in Quarterly<br>Free gym kit<br>Monthly body analysis</p><button onclick="pick('Yearly — Rs. 40,000')">Choose Yearly</button></div>
+</div>
+<section id="bmi"><h2>BMI Calculator</h2>
+<input id="h" type="number" placeholder="Height in cm (e.g. 175)"/>
+<input id="w" type="number" placeholder="Weight in kg (e.g. 70)"/>
+<button onclick="bmi()">Calculate My BMI</button><div id="bmires"></div></section>
+<section id="join"><h2>Join PowerHouse</h2>
+<input id="nm" placeholder="Your name"/>
+<input id="ph" placeholder="Phone / WhatsApp number"/>
+<select id="pl"><option>Monthly — Rs. 5,000</option><option>Quarterly — Rs. 12,000</option><option>Yearly — Rs. 40,000</option></select>
+<button onclick="join()">Confirm Membership</button><div id="msg"></div></section>
+<footer>Demo website built by <a href="https://mujeebweb.github.io/mujeeb-portfolio/">Mujeeb</a> • Sample gym site</footer>
+<script>
+function pick(p){document.getElementById('pl').value=p;document.getElementById('join').scrollIntoView({behavior:'smooth'});}
+function bmi(){const h=+document.getElementById('h').value,w=+document.getElementById('w').value;
+if(!h||!w){document.getElementById('bmires').textContent='Enter height and weight.';return;}
+const b=(w/((h/100)*(h/100))).toFixed(1);
+const c=b<18.5?'Underweight':b<25?'Healthy weight':b<30?'Overweight':'Obese';
+document.getElementById('bmires').textContent='Your BMI is '+b+' — '+c+'.';}
+function join(){const n=document.getElementById('nm').value.trim();
+if(!n){document.getElementById('msg').textContent='Please enter your name.';return;}
+document.getElementById('msg').textContent='Welcome to PowerHouse, '+n+'! '+document.getElementById('pl').value+' selected — visit the gym to complete payment.';}
+</script></body></html>
